@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cotizador PUM! - Proteger | Unificar | Mejorar</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-section">
+                <img src="logo-pum-original-usuario.png" alt="PUM! Logo" class="logo">
+            </div>
+            <div class="header-info">
+                <h1>Cotización</h1>
+                <p class="date" id="currentDate"></p>
+                <p class="payment-mode">Modalidad de pago<br><strong>Mensual</strong></p>
+            </div>
+        </header>
+
+        <!-- Datos del Cliente -->
+        <section class="client-data">
+            <h2>Datos del cliente</h2>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="contacto">Contacto:</label>
+                    <input type="text" id="contacto" name="contacto" placeholder="Nombre del contacto">
+                </div>
+                <div class="form-group">
+                    <label for="empresa">Empresa:</label>
+                    <input type="text" id="empresa" name="empresa" placeholder="Nombre de la empresa">
+                </div>
+                <div class="form-group">
+                    <label for="correo">Correo:</label>
+                    <input type="email" id="correo" name="correo" placeholder="correo@ejemplo.com">
+                </div>
+                <div class="form-group">
+                    <label for="telefono">Teléfono:</label>
+                    <input type="tel" id="telefono" name="telefono" placeholder="Número de teléfono">
+                </div>
+            </div>
+        </section>
+
+        <!-- Selector de Plan -->
+        <section class="plan-selector">
+            <h2>Seleccione el Plan:</h2>
+            <div class="plan-buttons">
+                <button class="plan-btn" id="planEsencial" data-plan="esencial">
+                    Esencial ($200,000)
+                </button>
+                <button class="plan-btn active" id="planEsencialPlus" data-plan="esencial-plus">
+                    Esencial+ ($500,000)
+                </button>
+            </div>
+        </section>
+
+        <!-- Tabla de Cotización -->
+        <section class="quotation-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>PLAN</th>
+                        <th>CANTIDAD</th>
+                        <th>PRECIO UNITARIO</th>
+                        <th>TOTAL</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td id="planName">Esencial+</td>
+                        <td>
+                            <input type="number" id="cantidad" value="50" min="1" max="1000">
+                        </td>
+                        <td id="precioUnitario">$119.00</td>
+                        <td id="totalLinea">$5,950.00</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Información del Plan y Totales -->
+        <section class="plan-details-totals">
+            <div class="plan-details">
+                <div class="plan-card" id="planCard">
+                    <!-- El contenido se actualizará dinámicamente -->
+                </div>
+            </div>
+            <div class="totals-section">
+                <div class="totals">
+                    <div class="total-line">
+                        <span>SUBTOTAL</span>
+                        <span id="subtotal">$5,950.00</span>
+                    </div>
+                    <div class="total-line">
+                        <span>IVA</span>
+                        <span id="iva">$952.00</span>
+                    </div>
+                    <div class="total-line total-final">
+                        <span>Total mensual</span>
+                        <span id="totalMensual">$6,902.00</span>
+                    </div>
+                </div>
+                
+                <!-- Datos de Pago -->
+                <div class="payment-info">
+                    <div class="payment-row">
+                        <span>Beneficiario:</span>
+                        <span>REBRIUM S.A. DE C.V.</span>
+                    </div>
+                    <div class="payment-row">
+                        <span>Institución:</span>
+                        <span>BBVA</span>
+                    </div>
+                    <div class="payment-row">
+                        <span>No. Cuenta:</span>
+                        <span>0123396789</span>
+                    </div>
+                    <div class="payment-row">
+                        <span>CLABE:</span>
+                        <span>012580001233967896</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Botón de PDF -->
+        <section class="pdf-section">
+            <button class="pdf-btn" id="generatePDF">
+                Generar y Descargar PDF
+            </button>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
